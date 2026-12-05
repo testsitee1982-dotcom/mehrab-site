@@ -71,7 +71,7 @@ export const products = [
     name: "سوپر اکتیو کاهنده مقاومت زمین صادراتی مهرابی",
     img: "/images/products/export-super-active-ground-enhancement-material.png",
     tds: "/docs/super-active.pdf",
-    price: 160000,
+    price: 190000,
     specs: [
       "کاهش مؤثر مقاومت زمین در سیستم‌های ارتینگ",
       "مناسب برای پروژه‌های صنعتی، نیروگاهی و مخابراتی",
@@ -110,7 +110,7 @@ export const products = [
     name: "پودر اکتیو چندمنظوره صنعتی برای سیستم ارت",
     img: "/images/products/multi-active-industrial-earthing-powder.png",
     tds: "/docs/multi-active.pdf",
-    price: 190000,
+    price: 150000,
     specs: [
       "قابل استفاده در صنایع مختلف و پروژه‌های ارتینگ عمومی",
       "پایداری بالا در محیط‌های مرطوب و شرایط کاری سخت",
