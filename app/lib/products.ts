@@ -19,7 +19,7 @@ export const products = [
     name: "بنتونیت اکتیو دار مخصوص ارتینگ و کاهش مقاومت زمین",
     img: "/images/products/active-bentonite-earthing-ground-enhancement.png",
     tds: "/docs/bentonite-active.pdf",
-    price: 100000,
+    price: 110000,
     specs: [
       "قدرت جذب رطوبت بالا برای پایداری سیستم ارت",
       "رسانایی الکتریکی مناسب جهت کاهش مقاومت زمین",
@@ -45,7 +45,7 @@ export const products = [
     name: "سوپر ژل کاهنده مقاومت زمین LRM مخصوص ارتینگ",
     img: "/images/products/lrm-grounding-gel-earth-resistance-reducer.png",
     tds: "/docs/lom-gel.pdf",
-    price: 400000,
+    price: 550000,
     specs: [
       "افزایش سطح تماس بین الکترود و خاک اطراف",
       "دوام بالا در برابر خشک شدن و تغییرات رطوبت",
@@ -58,7 +58,7 @@ export const products = [
     name: "مواد کاهنده مقاومت زمین LRM سوپر اکتیو",
     img: "/images/products/lrm-ground-enhancement-material-conductive-bentonite.png",
     tds: "/docs/lrm.pdf",
-    price: 350000,
+    price: 450000,
     specs: [
       "فرمولاسیون ویژه برای ارتینگ صنعتی و شبکه زمین",
       "پایداری حرارتی و رطوبتی مناسب در شرایط سخت محیطی",
@@ -97,7 +97,7 @@ export const products = [
     name: "خاک کاهنده سوپر اکتیو سدیم دار حاوی الکترولیت",
     img: "/images/products/sodium-bentonite-electrolyte-ground-enhancement.png",
     tds: "/docs/sodium-electrolyte.pdf",
-    price: 140000,
+    price: 170000,
     specs: [
       "بهبود سریع عملکرد سیستم ارت در خاک‌های خشک",
       "دارای ترکیبات الکترولیتی برای افزایش هدایت الکتریکی",
@@ -110,7 +110,7 @@ export const products = [
     name: "پودر اکتیو چندمنظوره صنعتی برای سیستم ارت",
     img: "/images/products/multi-active-industrial-earthing-powder.png",
     tds: "/docs/multi-active.pdf",
-    price: 110000,
+    price: 190000,
     specs: [
       "قابل استفاده در صنایع مختلف و پروژه‌های ارتینگ عمومی",
       "پایداری بالا در محیط‌های مرطوب و شرایط کاری سخت",
