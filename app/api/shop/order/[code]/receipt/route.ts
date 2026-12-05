@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ensureShopDatabase, shopNoCache, shopSql } from "@/app/lib/shop-db";
 import { rateLimit } from "@/app/lib/rateLimit";
+import { isOrderCode } from "@/app/lib/shop-order-code";
+import { guestToken, guestHash } from "@/app/lib/shop-guest-auth";
+import { isSameOrigin } from "@/app/lib/shop-admin-auth";
 export const runtime = "nodejs";
 const MAX_BYTES = 2 * 1024 * 1024;
 
@@ -13,12 +16,20 @@ function actualMime(bytes: Buffer): string | null {
 
 export async function POST(req: NextRequest, context: {params:Promise<{code:string}>}) {
   const {code} = await context.params;
-  if (!/^MRB-[A-F0-9]{24}$/.test(code)) return NextResponse.json({error:"کد پیگیری نامعتبر"},{status:400,headers:shopNoCache});
+  if (!isOrderCode(code)) return NextResponse.json({error:"کد پیگیری نامعتبر"},{status:400,headers:shopNoCache});
+  if (!isSameOrigin(req)) return NextResponse.json({error:"درخواست نامعتبر"},{status:403,headers:shopNoCache});
+  const token=guestToken(req);
+  if (!token) return NextResponse.json({error:"دسترسی به سفارش نیازمند بازیابی است"},{status:401,headers:shopNoCache});
   const client = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  if (!rateLimit(`shop-upload:${client}`, 12, 60*60*1000).ok) return NextResponse.json({error:"تعداد ارسال‌ها بیش از حد مجاز است"},{status:429,headers:shopNoCache});
+  const rl=await rateLimit(`shop-upload:${client}`, 12, 60*60*1000);
+  if (rl.unavailable) return NextResponse.json({error:"سامانه موقتاً در دسترس نیست"},{status:503,headers:shopNoCache});
+  if (!rl.ok) return NextResponse.json({error:"تعداد ارسال‌ها بیش از حد مجاز است"},{status:429,headers:shopNoCache});
   const length=Number(req.headers.get("content-length")||0);
   if (length>MAX_BYTES+400000) return NextResponse.json({error:"حجم فایل باید کمتر از ۲ مگابایت باشد"},{status:413,headers:shopNoCache});
   try {
+    await ensureShopDatabase();
+    const allowed=await shopSql!`SELECT 1 FROM public.shop_guest_access_v1 WHERE device_hash=${guestHash(token)} AND order_code=${code} AND expires_at>NOW()`;
+    if (!allowed.length) return NextResponse.json({error:"دسترسی به سفارش نیازمند بازیابی است"},{status:401,headers:shopNoCache});
     const form = await req.formData();
     const file = form.get("receipt");
     if (!(file instanceof File) || file.size<200 || file.size>MAX_BYTES) return NextResponse.json({error:"تصویر رسید با حجم حداکثر ۲ مگابایت لازم است"},{status:400,headers:shopNoCache});
@@ -31,6 +42,7 @@ export async function POST(req: NextRequest, context: {params:Promise<{code:stri
       WITH eligible AS (
         UPDATE shop_orders_v1 SET status='pending_review', receipt_uploaded_at=NOW(), decided_at=NULL, rejection_reason=NULL
         WHERE order_code=${code} AND status IN ('awaiting_receipt','rejected')
+          AND EXISTS (SELECT 1 FROM public.shop_guest_access_v1 a WHERE a.order_code=shop_orders_v1.order_code AND a.device_hash=${guestHash(token)} AND a.expires_at>NOW())
         RETURNING order_code
       ), saved AS (
         INSERT INTO shop_receipts_v1(order_code,mime_type,receipt_bytes,updated_at)

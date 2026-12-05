@@ -823,7 +823,7 @@ function FeaturedProducts({ lang }: { lang: LanguageCode }) {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "ثبت سفارش ناموفق بود");
-      localStorage.removeItem("mehrab-cart-v1");
+      try { localStorage.removeItem("mehrab-cart-v1"); } catch { /* order is already registered */ }
       setCart({});
       window.location.assign(`/order/${encodeURIComponent(data.code)}`);
     } catch (err) {

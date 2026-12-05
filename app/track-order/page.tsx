@@ -1,13 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-export default function TrackOrder() {
-  const [code,setCode]=useState(""); const router=useRouter();
-  return <main dir="rtl" className="mx-auto max-w-xl px-4 py-20 text-white">
-    <form className="space-y-5 rounded-3xl border border-white/20 bg-slate-950/90 p-6" onSubmit={e=>{e.preventDefault();if(/^MRB-[a-f0-9]{24}$/i.test(code.trim()))router.push(`/order/${code.trim().toUpperCase()}`);}}>
-      <h1 className="text-2xl font-bold">پیگیری سفارش</h1><p>کد پیگیری دریافت‌شده هنگام ثبت سفارش را وارد کنید. زمان بارگذاری رسید و تأیید یا رد آن قابل مشاهده است.</p>
-      <input aria-label="کد پیگیری" dir="ltr" required pattern="MRB-[A-Fa-f0-9]{24}" value={code} onChange={e=>setCode(e.target.value)} placeholder="MRB-..." className="w-full rounded-lg bg-slate-800 p-3"/>
-      <button type="submit" className="rounded-xl bg-amber-500 px-6 py-3 font-bold text-slate-950">نمایش وضعیت سفارش</button>
-    </form>
+import Link from "next/link";
+import { isOrderCode, normalizeOrderCode } from "@/app/lib/shop-order-code";
+import { orderDate, orderStatusNames } from "@/app/ui/ShopInvoice";
+type Summary={order_code:string;total:string;status:string;created_at:string};
+export default function TrackOrder(){
+  const [code,setCode]=useState("");const [orders,setOrders]=useState<Summary[]>([]);const [error,setError]=useState("");const [loading,setLoading]=useState(true);const [page,setPage]=useState(1);const [hasMore,setHasMore]=useState(false);const router=useRouter();
+  useEffect(()=>{const controller=new AbortController();setLoading(true);setError("");fetch(`/api/shop/guest?page=${page}`,{cache:"no-store",signal:controller.signal}).then(async r=>{const d=await r.json();if(!r.ok)throw new Error(d.error);setOrders(d.orders||[]);setHasMore(!!d.hasMore);}).catch(e=>{if(e.name!=="AbortError")setError(e.message||"خطای دریافت سفارش‌ها");}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});return()=>controller.abort();},[page]);
+  async function forget(){if(!window.confirm("دسترسی همه سفارش‌ها از این مرورگر حذف شود؟ ابتدا لینک خصوصی خود را ذخیره کنید."))return;try{const r=await fetch("/api/shop/guest",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"forget"})});if(!r.ok)throw new Error("حذف دسترسی ناموفق بود");setOrders([]);setHasMore(false);setPage(1);}catch(e){setError((e as Error).message);}}
+  return <main dir="rtl" className="mx-auto max-w-3xl px-4 py-16 text-white space-y-5">
+    <section className="space-y-4 rounded-3xl border border-white/20 bg-slate-950/90 p-6"><h1 className="text-2xl font-bold">پیگیری سفارش</h1><p>بدون حساب کاربری، سفارش‌های ثبت‌شده یا بازیابی‌شده در همین مرورگر را مشاهده کنید.</p>
+    {error&&<p role="alert" className="text-rose-300">{error}</p>}{loading?<p>در حال دریافت سفارش‌ها...</p>:orders.length?<><h2 className="font-bold">سفارش‌های من در این مرورگر</h2>{orders.map(o=><Link key={o.order_code} href={`/order/${o.order_code}`} className="block rounded-xl border border-white/20 p-4 hover:bg-white/10"><strong dir="ltr">{o.order_code}</strong> — {orderStatusNames[o.status]}<p className="text-sm">{orderDate(o.created_at)} | {Number(o.total).toLocaleString("fa-IR")} تومان</p><p className="text-amber-300">مشاهده فاکتور و جزئیات</p></Link>)}<div className="flex flex-wrap gap-3">{page>1&&<button onClick={()=>setPage(p=>p-1)}>صفحه قبل</button>}{hasMore&&<button onClick={()=>setPage(p=>p+1)}>صفحه بعد</button>}<button onClick={()=>void forget()} className="text-rose-300">حذف دسترسی از این مرورگر مشترک</button></div></>:<p>سفارشی در این مرورگر پیدا نشد.</p>}
+    </section><form className="space-y-4 rounded-3xl border border-white/20 bg-slate-950/90 p-6" onSubmit={e=>{e.preventDefault();const c=normalizeOrderCode(code);if(!isOrderCode(c)){setError("کد پیگیری معتبر وارد کنید");return;}router.push(`/order/${encodeURIComponent(c)}`);}}><h2 className="text-xl font-bold">پیگیری با کد سفارش</h2><input aria-label="کد پیگیری" dir="ltr" required maxLength={40} value={code} onChange={e=>setCode(e.target.value)} placeholder="AB1234" className="w-full rounded-lg bg-slate-800 p-3"/><button type="submit" className="rounded-xl bg-amber-500 px-6 py-3 font-bold text-slate-950">مشاهده سفارش</button><p className="text-sm text-white/70">کدهای قدیمی نیز معتبر هستند. برای سفارش جدید در دستگاه دیگر از لینک خصوصی بازیابی استفاده کنید.</p></form>
+    <section className="rounded-3xl border border-white/20 bg-slate-950/90 p-6 space-y-2"><h2 className="font-bold">کد پیگیری را فراموش کرده‌اید؟</h2><p>ابتدا فهرست بالا را بررسی کنید. اگر مرورگر عوض شده یا داده‌های آن پاک شده‌اند، لینک خصوصی ذخیره‌شده را باز کنید. اگر لینک را هم ندارید، با فروشگاه تماس بگیرید تا پس از احراز هویت، لینک سفارش در اختیارتان قرار گیرد.</p><Link href="/" className="text-amber-300">بازگشت به سایت و اطلاعات تماس</Link></section>
   </main>;
 }

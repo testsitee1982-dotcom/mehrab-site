@@ -18,7 +18,8 @@ export async function POST(req: Request) {
       "unknown";
 
     // Rate limit: 10 درخواست در 15 دقیقه برای هر IP
-    const rl = rateLimit(ip, 10, 15 * 60 * 1000);
+    const rl = await rateLimit(`contact:${ip}`, 10, 15 * 60 * 1000);
+    if (rl.unavailable) return NextResponse.json({ok:false,error:"Service temporarily unavailable."},{status:503});
     if (!rl.ok) {
       return NextResponse.json(
         { ok: false, error: "Too many requests. Try again later." },
