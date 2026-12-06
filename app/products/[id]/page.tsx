@@ -18,6 +18,22 @@ type ProductSeo = {
 };
 
 const PRODUCT_SEO: Record<string, ProductSeo> = {
+    "lrm-ground-recovering-material": {
+    "title": "خرید مواد کاهنده مقاومت زمین LRM | رعد و برق مهراب",
+    "description": "خرید مواد کاهنده مقاومت الکتریکی زمین LRM مخصوص سیستم ارتینگ، چاه ارت و حفاظت صاعقه. مشاهده مشخصات، قیمت و دانلود بروشور محصول رعد و برق مهراب.",
+    "keywords": [
+      "LRM",
+      "مواد کاهنده مقاومت زمین",
+      "مواد کاهنده مقاومت چاه ارت",
+      "خرید مواد کاهنده ارت",
+      "قیمت مواد کاهنده مقاومت زمین",
+      "مواد بهبود دهنده سیستم ارتینگ",
+      "Ground Enhancement Material",
+      "Ground Recovering Material",
+      "رعد و برق مهراب"
+    ],
+    "category": "مواد کاهنده مقاومت زمین"
+  },
   "active-bentonite": {
     title: "بنتونیت اکتیو ارتینگ | خرید بنتونیت چاه ارت",
     description:
@@ -491,6 +507,79 @@ const MULTI_ACTIVE_DOC: ProductDoc = {
 /* ------------------------------------------------------------------ */
 
 const PRODUCT_DOCS: Record<string, ProductDoc> = {
+    "p9": {
+    "title": "مواد کاهنده مقاومت برقی زمین LRM",
+    "img": "/images/products/lrm-ground-recovering-material.webp",
+    "body": [
+      {
+        "type": "h2",
+        "text": "معرفی محصول LRM"
+      },
+      {
+        "type": "p",
+        "text": "مواد کاهنده مقاومت زمین LRM محصولی برای بهبود عملکرد سیستم اتصال زمین است که در اطراف الکترود ارت استفاده می‌شود و با هدف بهبود تماس الکتریکی الکترود با محیط پیرامون و کاهش مقاومت سیستم زمین به کار می‌رود."
+      },
+      {
+        "type": "h2",
+        "text": "ویژگی‌ها و مزایای محصول"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "کمک به کاهش مقاومت الکتریکی سیستم زمین",
+          "کمک به بهبود هدایت الکتریکی محیط اطراف الکترود",
+          "قابل بررسی برای کاربرد در انواع سیستم‌های ارتینگ",
+          "مناسب برای پروژه‌های صنعتی و ساختمانی",
+          "عرضه به صورت پودری در بسته‌بندی صنعتی"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "کاربردهای محصول"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "چاه ارت و سیستم‌های اتصال زمین",
+          "پست‌های برق و تابلوهای الکتریکی",
+          "سیستم‌های حفاظت در برابر صاعقه",
+          "مراکز مخابراتی و دیتاسنترها",
+          "تاسیسات صنعتی و پروژه‌های ساختمانی"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "نحوه عملکرد در سیستم ارتینگ"
+      },
+      {
+        "type": "p",
+        "text": "مقاومت سیستم زمین به مقاومت ویژه خاک، رطوبت، هندسه الکترود و شرایط نصب وابسته است. استفاده از مواد کاهنده در اطراف الکترود با هدف بهبود شرایط الکتریکی این ناحیه انجام می‌شود."
+      },
+      {
+        "type": "h2",
+        "text": "مشخصات عمومی محصول"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "نام تجاری: LRM",
+          "فرم محصول: پودری",
+          "رنگ ظاهری: قهوه‌ای روشن",
+          "کاربرد اصلی: بهبود عملکرد سیستم ارتینگ",
+          "نوع بسته‌بندی: کیسه صنعتی",
+          "برند: رعد و برق مهراب"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "ملاحظات اجرایی"
+      },
+      {
+        "type": "p",
+        "text": "مقدار مصرف و روش اجرا باید متناسب با مقاومت ویژه خاک، نوع الکترود و طراحی مهندسی سیستم زمین تعیین شود. مقاومت نهایی سیستم پس از اجرا باید با تجهیزات اندازه‌گیری مناسب بررسی شود."
+      }
+    ]
+  },
   /* =========================
      Legacy URLs (قدیمی)
   ========================= */
@@ -550,6 +639,16 @@ type ProductRoute = {
   - canonicalSlug آدرس نهایی سئویی است که باید در canonical و sitemap استفاده شود.
 */
 const PRODUCT_ROUTES: Record<string, ProductRoute> = {
+  "p9": {
+    "dataKey": "p9",
+    "seoKey": "lrm-ground-recovering-material",
+    "canonicalSlug": "lrm-ground-recovering-material"
+  },
+  "lrm-ground-recovering-material": {
+    "dataKey": "p9",
+    "seoKey": "lrm-ground-recovering-material",
+    "canonicalSlug": "lrm-ground-recovering-material"
+  },
   /* Legacy URLs */
   p1: {
     dataKey: "p1",
@@ -1030,6 +1129,20 @@ export default async function ProductDetailsPage(props: {
         </div>
 
         {/* ✅ دکمه بازگشت پایین صفحه (درخواست شما) */}
+
+        {shopProduct?.tds && (
+          <div className="mt-8 flex justify-center">
+            <a
+              href={shopProduct.tds}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center rounded-xl bg-blue-600 px-6 py-3 font-bold text-white transition-colors hover:bg-blue-700"
+            >
+              &#1583;&#1575;&#1606;&#1604;&#1608;&#1583; &#1583;&#1740;&#1578;&#1575;&#1588;&#1740;&#1578; (PDF)
+            </a>
+          </div>
+        )}
+
         {shopProducts.find((p) => p.slug === route?.canonicalSlug) ? (
           <div className="mt-10 text-center">
             <Link

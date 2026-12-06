@@ -17,7 +17,7 @@ const requestSchema = z.object({
     address: z.string().trim().min(8).max(1000),
     note: z.string().trim().max(1000).optional().default(""),
   }),
-  items: z.array(z.object({ id: z.string(), qty: z.number().int().min(1).max(100) })).min(1).max(8),
+  items: z.array(z.object({ id: z.string(), qty: z.number().int().min(1).max(100) })).min(1).max(products.length),
 });
 
 export async function POST(request: NextRequest) {

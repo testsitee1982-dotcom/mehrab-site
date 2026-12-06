@@ -117,4 +117,16 @@ export const products = [
       "مناسب برای بهبود تماس الکترود با خاک و کاهش مقاومت زمین",
     ],
   },
+  {
+    "id": "p9",
+    "slug": "lrm-ground-recovering-material",
+    "name": "مواد کاهنده مقاومت برقی زمین LRM",
+    "img": "/images/products/lrm-ground-recovering-material.webp",
+    "tds": "/datasheets/lrm-product-brochure.pdf",
+    "price": 450000,
+    "specs": [
+      "مواد کاهنده مقاومت برقی زمین",
+      "مخصوص سیستم ارتینگ"
+    ]
+  },
 ] satisfies readonly Product[];

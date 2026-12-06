@@ -73,7 +73,7 @@ export default async function ShopProductPage({ params }: Props) {
             {product.specs.map((s, i) => <li key={i}>{s}</li>)}
           </ul>
           <div className="flex gap-3">
-            <a href={product.tds} target="_blank" rel="noreferrer" className="rounded-lg bg-blue-600 px-4 py-2">دانلود دیتاشیت</a>
+            {product.tds && (<a href={product.tds} target="_blank" rel="noreferrer" className="rounded-lg bg-blue-600 px-4 py-2">دانلود دیتاشیت</a>)}
             <Link href="/#products" className="rounded-lg border border-white/30 px-4 py-2">محصولات بیشتر</Link>
           </div>
         </section>
